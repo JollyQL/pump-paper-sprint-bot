@@ -15,9 +15,9 @@ run hard for minutes. So this bot never marries a coin:
 - Size is a probe, not a bet: 0.08 SOL at most, and never more than
   the curve's per-order cap. Five slots, so worst case about 0.4 SOL
   of the 10 SOL stack is ever in the market.
-- Exits are mechanical: +60% take-profit, a trailing stop 18% under
-  the best price seen since entry, a hard -25% stop, or 900 slots
-  (about six minutes) without the trade working. Any big sell on a
+- Exits are mechanical: +55% take-profit, a trailing stop 15% under
+  the best price seen since entry, a hard -22% stop, or 750 slots
+  (about five minutes) without the trade working. Any big sell on a
   held coin also ends it at once.
 - Guardrail pacing: if round trips lag the pace needed for 20 coins,
   the entry bar lowers step by step (smaller rise, fewer trades) so
@@ -42,10 +42,14 @@ ENTRY_RISE = 1.25             # price vs first trade
 ENTRY_RISE_MAX = 4.0          # do not chase a coin already up 4x
 MIN_TRADES = 6
 MIN_REAL_SOL = 1_500_000_000  # 1.5 SOL real reserve: cap allows ~0.015+
-TAKE_PROFIT = 1.60
-TRAIL = 0.82                  # exit 18% under the best price since entry
-STOP = 0.75                   # hard stop at -25%
-MAX_HOLD_SLOTS = 900          # ~6 minutes at 0.4s slots
+TAKE_PROFIT = 1.55
+TRAIL = 0.85                  # exit 15% under the best price since entry:
+                              # fees take ~2.5% of a round trip, so a wider
+                              # trail gives back too much of a small win
+STOP = 0.78                   # hard stop at -22%
+MAX_HOLD_SLOTS = 750          # ~5 minutes at 0.4s slots; a coin that has
+                              # not moved by then is usually dead weight
+                              # blocking one of only five slots
 BIG_SELL_SOL = 0.8            # a sell this size on a held coin ends it
 YOUNG_SLOTS = 4500            # only enter coins created within ~30 min
 TARGET_ROUND_TRIPS = 24       # guardrail is 20; keep a margin
